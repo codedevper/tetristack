@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public high score entry for a player on the global TetriStack leaderboard.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID of the player."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public display name shown on the global leaderboard."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Player's highest recorded score."
+        },
+        "lines": {
+          "type": "integer",
+          "description": "Lines cleared during the best run."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Highest level reached during the best run."
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total synced games played by this user."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["MARATHON", "SPRINT"],
+          "description": "Game mode of the personal best score."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "score",
+        "lines",
+        "level",
+        "gamesPlayed",
+        "mode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameScore": {
+      "title": "GameScore",
+      "description": "Individual completed game run persisted per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Final run score."
+        },
+        "lines": {
+          "type": "integer",
+          "description": "Total lines cleared."
+        },
+        "level": {
+          "type": "integer",
+          "description": "Level reached."
+        },
+        "durationSec": {
+          "type": "integer",
+          "description": "Elapsed game duration in seconds."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["MARATHON", "SPRINT"],
+          "description": "Game mode."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp (FieldValue.serverTimestamp()) when synced."
+        }
+      },
+      "required": [
+        "userId",
+        "score",
+        "lines",
+        "level",
+        "durationSec",
+        "mode",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global leaderboard storing each player's personal best public entry."
+    },
+    "/users/{userId}/scores/{scoreId}": {
+      "schema": { "$ref": "#/entities/GameScore" },
+      "description": "User-scoped history of completed game runs synced from offline or online play."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">TetriStack</string>
+    <string name="tagline_arcade">NEON ARCADE • OFFLINE &amp; GLOBAL</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="play_offline_now">Play Offline Mode</string>
+    <string name="offline_mode_banner">Offline Mode • Sign in with Google to sync &amp; join Global Leaderboard</string>
+    <string name="nav_play">Play</string>
+    <string name="nav_global">Global</string>
+    <string name="nav_scores">My Scores</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="sync_now">Sync Pending</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline">Offline</string>
+    <string name="mode_marathon">Marathon</string>
+    <string name="mode_sprint">40-Line Sprint</string>
+    <string name="game_over_title">Game Over</string>
+    <string name="sprint_complete_title">Sprint Complete!</string>
+    <string name="play_again">Play Again</string>
+    <string name="resume_game">Resume Saved Game</string>
+    <string name="new_game">New Game</string>
+    <string name="pause_game">Paused</string>
+    <string name="resume_action">Resume</string>
+    <string name="restart_action">Restart</string>
+    <string name="hold_label">HOLD</string>
+    <string name="next_label">NEXT</string>
+    <string name="score_label">SCORE</string>
+    <string name="level_label">LEVEL</string>
+    <string name="lines_label">LINES</string>
+    <string name="best_label">BEST</string>
+    <string name="leaderboard_empty">No global scores yet. Play a match to claim #1!</string>
+    <string name="local_scores_empty">No local runs recorded yet. Tap Play to start stacking!</string>
+    <string name="error_signin_cancelled">Sign-in cancelled. You can retry or play offline.</string>
+</resources>

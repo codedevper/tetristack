@@ -1,0 +1,6 @@
+{
+  "name": "TetriStack",
+  "description": "Mobile Tetris arcade game with offline play, local high scores, and a global Firestore leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
